@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بحث التخرج — قسم التخدير | جامعة المنارة</title>
+  <meta name="description" content="بحث التخرج لقسم التخدير، كلية التقنيات الصحية، جامعة المنارة. إشراف د. ثائر كريم. ملفات البحث PDF للعرض." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2b30'/%3E%3Cpath d='M0 34h18l4-12 6 24 5-18 4 6h27' fill='none' stroke='%2360b6af' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="36" height="36" fill="none">
+            <rect x="2" y="2" width="44" height="44" rx="11" fill="#0f3339" stroke="#2f7d78" stroke-width="1.5"/>
+            <path d="M5 27h9l3.5-9 5 17 4.5-13 3 5H43" stroke="#7fd1c8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>جامعة المنارة</strong>
+          <small>كلية التقنيات الصحية · قسم التخدير</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="التنقل">
+        <a href="#team">فريق البحث</a>
+        <a href="#files">ملفات البحث</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">مشروع التخرج · قسم التخدير</p>
+        <h1>بحث التخرج — قسم التخدير</h1>
+        <p class="lead">
+          صفحة الفريق لعرض ملفات البحث ومتابعة ما وصل إليه العمل.
+          بإشراف المشرف العلمي د. ثائر كريم.
+        </p>
+
+        <div class="hero-cards">
+          <div class="info-card">
+            <span class="label">المشرف العلمي</span>
+            <strong>د. ثائر كريم</strong>
+          </div>
+          <div class="info-card">
+            <span class="label">عدد الطلبة</span>
+            <strong>15 طالباً وطالبة</strong>
+          </div>
+          <div class="info-card">
+            <span class="label">آخر تحديث</span>
+            <strong id="lastUpdate">—</strong>
+          </div>
+        </div>
+
+        <a class="btn btn-primary" href="#files">عرض ملفات البحث</a>
+      </div>
+    </section>
+
+    <section class="section" id="team">
+      <div class="container">
+        <div class="section-head">
+          <h2>فريق البحث</h2>
+          <p>المشرف العلمي وطلبة المرحلة الرابعة حسب قائمة الإعداد.</p>
+        </div>
+
+        <div class="supervisor">
+          <span class="avatar avatar-sup" aria-hidden="true">د</span>
+          <div>
+            <span class="role">المشرف العلمي</span>
+            <strong>د. ثائر كريم</strong>
+          </div>
+        </div>
+
+        <div class="students" id="studentsList"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="files">
+      <div class="container">
+        <div class="section-head">
+          <h2>ملفات البحث <span class="thin">PDF</span></h2>
+          <p>الملفات المرفوعة على مستودع البحث. اضغط «عرض» لقراءة الملف داخل الموقع.</p>
+        </div>
+
+        <div class="files-list" id="filesList">
+          <div class="empty">
+            <strong>لم تُرفع ملفات بعد</strong>
+            <span>ستظهر ملفات البحث هنا فور رفعها.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>جامعة المنارة</strong>
+        <span>كلية التقنيات الصحية — قسم التخدير</span>
+      </div>
+      <p>بحث التخرج · إشراف د. ثائر كريم · <span id="year"></span></p>
+    </div>
+  </footer>
+
+  <div class="modal" id="viewerModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+      <div class="modal-head">
+        <div class="modal-info">
+          <span class="pdf-tag">PDF</span>
+          <div>
+            <h3 id="viewerTitle">—</h3>
+            <small id="viewerMeta">—</small>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <a class="btn btn-ghost btn-sm" id="viewerOpen" target="_blank" rel="noopener">فتح في تبويب جديد</a>
+          <a class="btn btn-ghost btn-sm" id="viewerDownload">تنزيل</a>
+          <button class="icon-close" id="viewerClose" type="button" aria-label="إغلاق">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <iframe id="viewerFrame" title="عارض ملف PDF"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
