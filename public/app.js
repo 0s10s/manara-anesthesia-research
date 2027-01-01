@@ -71,7 +71,7 @@ function renderStudents() {
       <article class="student-card">
         <span class="student-num">${num}</span>
         <span class="avatar" aria-hidden="true">${escapeHtml(initials(name))}</span>
-        <span class="student-name">${escapeHtml(name)}</span>
+        <span class="student-name">${escapeHtml(name)}<span class="student-role" data-uploader="${escapeHtml(name)}"></span></span>
       </article>`;
   }).join("");
   $("#statStudents").textContent = STUDENTS.length;
@@ -93,6 +93,7 @@ async function loadFiles(showError = true) {
     state.files = data.files || [];
     renderFiles();
     updateVitals();
+    updateMemberCounts();
   } catch (err) {
     if (showError) renderFilesError(err.message);
     $("#vitalUpdated").textContent = "غير متصل";
@@ -119,8 +120,24 @@ function renderFilesError(message) {
     </div>`;
 }
 
+function updateMemberCounts() {
+  const counts = {};
+  state.files.forEach((f) => {
+    counts[f.uploader] = (counts[f.uploader] || 0) + 1;
+  });
+  document.querySelectorAll(".student-role[data-uploader]").forEach((el) => {
+    const n = counts[el.dataset.uploader] || 0;
+    if (n > 0) {
+      el.textContent = n === 1 ? "رفع ملفاً واحداً" : `رفع ${n} ملفات`;
+    } else {
+      el.textContent = "";
+    }
+  });
+}
+
 function renderFiles() {
   const list = $("#filesList");
+  const newestId = state.files.length ? state.files.reduce((a, b) => (a.createdAt > b.createdAt ? a : b)).id : null;
   const q = state.query.trim();
   const files = state.files.filter((f) => {
     if (!q) return true;
@@ -141,10 +158,11 @@ function renderFiles() {
     <article class="file-card" data-id="${escapeHtml(f.id)}">
       <div class="file-icon">PDF</div>
       <div class="file-info">
-        <h4 title="${escapeHtml(f.title)}">${escapeHtml(f.title)}</h4>
+        <h4 title="${escapeHtml(f.title)}">${escapeHtml(f.title)}${f.id === newestId ? ' <span class="tag">أحدث نسخة</span>' : ""}</h4>
         <div class="file-meta">
           <span class="who">${escapeHtml(f.uploader)}</span>
           <span>${formatDate(f.createdAt)}</span>
+          <span>${timeAgo(f.createdAt)}</span>
           <span>${formatSize(f.size)}</span>
         </div>
         ${f.note ? `<p class="file-note">${escapeHtml(f.note)}</p>` : ""}
